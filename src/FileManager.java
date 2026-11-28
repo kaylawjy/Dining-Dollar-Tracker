@@ -36,7 +36,8 @@ public class FileManager {
     public User loadUser(String username) throws FileNotFoundException {
         String filepath = getFilePath(username);
         Scanner reader = new Scanner(new File(filepath));
-        // skip username line without storing in variable because the input is the username
+        // skip username line without storing in variable because the
+        // input is the username so we already know the username
         reader.nextLine();
         String password = reader.nextLine();
         double balance = Double.parseDouble(reader.nextLine());
@@ -48,5 +49,12 @@ public class FileManager {
         User user = new User(username, password, balance, weeklyBudget, remainingBudget, lastLogin, semEndDate);
         return user;
 
+    }
+
+    // used to check for existing usernames in sign up
+    public boolean userExists(String username) {
+        String filepath = getFilePath(username);
+        File userFile = new File(filepath);
+        return userFile.exists();
     }
 }
