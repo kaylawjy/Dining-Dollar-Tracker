@@ -39,32 +39,28 @@ public class User {
     public String getUsername() {
         return username;
     }
-
     public String getPassword() {
         return password;
     }
-
     public double getBalance() {
         return balance;
     }
-
     public double getWeeklyBudget() {
         return weeklyBudget;
     }
-
     public double getRemainingBudget() {
         return remainingBudget;
     }
-
     public LocalDate getLastLogin() {
         return lastLoginTime;
     }
-
     public LocalDate getSemEndDate() {
         return semEndDate;
     }
 
     public void updateWeeklyBudget() {
+        // compare the mondays of this and last week to check if a new week has passed since log in
+        // logic is that if this week's Monday is later than last's, that means a new week has started since last log in
         LocalDate thisMonday = LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
         LocalDate lastMonday = lastLoginTime.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
 
@@ -84,6 +80,11 @@ public class User {
             }
         }
         lastLoginTime = LocalDate.now();
+    }
+
+    public void trackSpending(double expense) {
+        balance = balance - expense;
+        remainingBudget = remainingBudget - expense;
     }
 
 }

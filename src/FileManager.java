@@ -14,6 +14,7 @@ public class FileManager {
         return filepath;
     }
 
+    // throws instead of catching exception so the UI class can decide how to show the error message
     public void saveUser(User user) throws FileNotFoundException {
         File folder = new File(USER_FOLDER);
         // Create the users folder if it doesnt exist yet because data/ is
