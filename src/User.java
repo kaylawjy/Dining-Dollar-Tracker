@@ -9,6 +9,7 @@ public class User {
     private LocalDate lastLoginTime;
     private LocalDate semEndDate;
 
+    // Constructor for new users
     public User(String username, String password, double balance, LocalDate semEndDate) {
         this.username = username;
         this.password = password;
@@ -19,7 +20,18 @@ public class User {
         // between the last login and today, which makes the first login calculate the weekly budget
         this.lastLoginTime = LocalDate.now().minusWeeks(1);
         this.semEndDate = semEndDate;
+    }
 
+    // Constructor for returning users (get data from their file)
+    public User(String username, String password, double balance, double weeklyBudget, double remainingBudget,
+                LocalDate lastLoginTime, LocalDate semEndDate) {
+        this.username = username;
+        this.password = password;
+        this.balance = balance;
+        this.weeklyBudget = weeklyBudget;
+        this.remainingBudget = remainingBudget;
+        this.lastLoginTime = lastLoginTime;
+        this.semEndDate = semEndDate;
     }
 
     public String getUsername() {
