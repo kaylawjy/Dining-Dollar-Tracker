@@ -92,6 +92,8 @@ public class TerminalUI {
                 return;
             }
             System.out.println("Welcome back " + username + "!");
+            user.updateWeeklyBudget();
+            fileManager.saveUser(user);
         } catch (FileNotFoundException e) {
             System.out.println("ERROR: Incorrect username or password");
         }

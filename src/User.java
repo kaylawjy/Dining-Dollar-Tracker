@@ -1,4 +1,6 @@
+import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.temporal.TemporalAdjusters;
 
 public class User {
     private String username;
@@ -60,6 +62,28 @@ public class User {
 
     public LocalDate getSemEndDate() {
         return semEndDate;
+    }
+
+    public void updateWeeklyBudget() {
+        LocalDate thisMonday = LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+        LocalDate lastMonday = lastLoginTime.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+
+        if (thisMonday.isAfter(lastMonday)) {
+            // count calendar weeks left, including current one
+            int weeksLeft = 0;
+            LocalDate current = thisMonday;
+            while (!current.isAfter(semEndDate)) {
+                weeksLeft++;
+                current = current.plusWeeks(1);
+            }
+            // only recalculate while the semester is still running
+            // this avoids dividing by 0 when semester is over
+            if (weeksLeft > 0) {
+                weeklyBudget = balance / weeksLeft;
+                remainingBudget = weeklyBudget;
+            }
+        }
+        lastLoginTime = LocalDate.now();
     }
 
 }
