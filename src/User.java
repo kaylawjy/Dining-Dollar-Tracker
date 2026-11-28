@@ -87,4 +87,14 @@ public class User {
         remainingBudget = remainingBudget - expense;
     }
 
+    // resets the account for a new semester
+    public void startNewSemester(double newBalance, LocalDate newEndDate) {
+        balance = newBalance;
+        semEndDate = newEndDate;
+        weeklyBudget = 0.0;
+        remainingBudget = 0.0;
+        // lastLoginTime is set a week back like in sign-up constructor so updateWeeklyBudget recalculates right away
+        lastLoginTime = LocalDate.now().minusWeeks(1);
+    }
+
 }

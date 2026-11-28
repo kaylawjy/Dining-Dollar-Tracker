@@ -64,33 +64,8 @@ public class TerminalUI {
         System.out.print("Enter Password: ");
         String password = input.nextLine();
 
-        double balance = -1.0;
-        while (balance < 0) {
-            System.out.print("Enter Dining Dollar Balance: $");
-            try {
-                balance = Double.parseDouble(input.nextLine());
-                if (balance < 0) {
-                    System.out.println("ERROR: Balance cannot be negative");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Please enter a number");
-            }
-        }
-
-        LocalDate semEndDate = null;
-        while (semEndDate == null) {
-            System.out.print("Semester End Date (yyyy-mm-dd): ");
-            try {
-                semEndDate = LocalDate.parse(input.nextLine());
-                if (semEndDate.isBefore(LocalDate.now())) {
-                    System.out.println("ERROR: Date entered has already passed");
-                    // reset back to null so the loop still doesnt register a valid date and asks again
-                    semEndDate = null;
-                }
-            } catch (DateTimeParseException e) {
-                System.out.println("Please enter a date in the correct format");
-            }
-        }
+        double balance = askForBalance();
+        LocalDate semEndDate = askForEndDate();
 
         User newUser = new User(username, password, balance, semEndDate);
 
@@ -118,6 +93,13 @@ public class TerminalUI {
                 return;
             }
             System.out.println("Welcome back " + username + "!");
+            // enter new balance and semester end date if semester is over
+            if (LocalDate.now().isAfter(user.getSemEndDate())) {
+                System.out.println("Semester Over! Set up next semester.");
+                double newBalance = askForBalance();
+                LocalDate newEndDate = askForEndDate();
+                user.startNewSemester(newBalance, newEndDate);
+            }
             // save new login date right after login in case user doesnt log out
             user.updateWeeklyBudget();
             fileManager.saveUser(user);
@@ -159,6 +141,37 @@ public class TerminalUI {
         }
     }
 
+    private double askForBalance() {
+        double balance = -1.0;
+        while (balance < 0) {
+            System.out.print("Enter Dining Dollar Balance: $");
+            try {
+                balance = Double.parseDouble(input.nextLine());
+                if (balance < 0) {
+                    System.out.println("ERROR: Balance cannot be negative");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a number");
+            }
+        }
+        return balance;
+    }
 
-
+    private LocalDate askForEndDate() {
+        LocalDate semEndDate = null;
+        while (semEndDate == null) {
+            System.out.print("Semester End Date (yyyy-mm-dd): ");
+            try {
+                semEndDate = LocalDate.parse(input.nextLine());
+                if (semEndDate.isBefore(LocalDate.now())) {
+                    System.out.println("ERROR: Date entered has already passed");
+                    // reset back to null so the loop still doesnt register a valid date and asks again
+                    semEndDate = null;
+                }
+            } catch (DateTimeParseException e) {
+                System.out.println("Please enter a date in the correct format");
+            }
+        }
+        return semEndDate;
+    }
 }
