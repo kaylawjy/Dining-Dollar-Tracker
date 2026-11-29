@@ -7,42 +7,147 @@ Budgeting your dining dollars so that you know how much you can spend without bu
 
 ## How It Works
 
-- Program keeps track of the user's dining dollar balance
-- The program calculates the weekly budget by dividing balance with weeks left in the semester, recalculating weekly based on current balance
-- User logs expenses every time they use dining dollars
+- Users sign up with a username, password, starting dining dollar balance, and semester end date
+- The weekly budget is the balance divided by the number of calendar weeks left in the semester
+- The budget is recalculated on the first login after each Monday, so it stays the same all week
+- Users log expenses each time they spend, the balance and remaining weekly budget go down, and the dashboard warns when they're over budget for the week
+- When the semester ends, the user is asked for a new balance and end date on their next login
+- All data is saved to the user's file after every change
 
 ![System Diagram](docs/system-diagram.jpg)
 
 ## Tech Stack
 
 - **Language:** Java
-- **Data Storage:** Local test file storage ('.txt) stored under './data/users/'
-- **Libraries:** `java.util.Date`, `java.io.File`, `java.io.PrintWriter`, `java.util.Scanner`
+- **Data Storage:** Local text file storage (`.txt`) stored under `./data/users/`
+- **Libraries:**
+  - `java.time.LocalDate`, `java.time.DayOfWeek`, `java.time.temporal.TemporalAdjusters` (dates and weekly budget calculations)
+  - `java.io.File`, `java.io.PrintWriter`, `java.util.Scanner` (read and writing user files)
+  - `javax.swing` (GUI for Swing version)
+- **Tools:** IntelliJ IDEA (editor)
 
 ## Setup
 
-Clone the repository and compile the source code:
+### Requirements
+- Java JDK 17 or newer
+- Git
 
+### Install and run
+Clone and compile the repository:
 ```bash
-git clone [https://github.com/kaylawjy/Dining-Dollar-Tracker.git](https://github.com/kaylawjy/Dining-Dollar-Tracker.git)
+git clone https://github.com/kaylawjy/Dining-Dollar-Tracker.git
 cd Dining-Dollar-Tracker
 javac -d bin src/*.java
+```
+A. Run the swing GUI version (Schedule feature)
+```bash
+java -cp bin Main
+```
+B. Run the terminal version (MVP)
+```bash
+java -cp bin Main terminal
 ```
 
 ## Usage
 
-Run the compiled application from the project root:
+Example terminal session:
 
 ```bash
-java -cp bin Main
+java -cp bin Main terminal
+
+Welcome to Dining Dollar Tracker!
+1. Log in
+2. Sign up
+3. Exit
+Select an option
+2
+Enter Username: kayla
+Enter Password: password123
+Enter Dining Dollar Balance: $200
+Semester End Date (yyyy-mm-dd): 2026-12-20
+User Saved!
+
+Welcome to Dining Dollar Tracker!
+1. Log in
+2. Sign up
+3. Exit
+Select an option
+1
+Enter Username: kayla
+Enter Password: password123
+Welcome back kayla!
+
+--- DASHBOARD ---
+Total balance: $200.00
+Weekly Budget: $50.00
+Remaining for this week: $50.00
+1. Log Expense
+2. Log Out
+Select an option
+1
+Enter amount spent: $12.50
+
+--- DASHBOARD ---
+Total balance: $187.50
+Weekly Budget: $50.00
+Remaining for this week: $37.50
+1. Log Expense
+2. Log Out
+Select an option
+2
+
+Welcome to Dining Dollar Tracker!
+1. Log in
+2. Sign up
+3. Exit
+Select an option
+3
 ```
 
-## Roadmap
+Swing version:
 
-- Make graphical front end in java using Java Swing 
-- Allow users to set certain weeks where they want to allocate more or less dining dollars
-- User preference setting to show warning when more than a certain amount of the weekly budget has been spent too early in the week
+<p>
+  <img src="docs/swing-welcome.png" width="30%" />
+  <img src="docs/swing-signup.png" width="30%" />
+  <img src="docs/swing-dashboard.png" width="30%" />
+</p>
+
+### Testing a new week or the end of the semester
+Each user's data is stored in `data/users/<username>.txt`, one value per line:
+
+```
+username
+password
+balance
+weekly budget
+remaining weekly budget
+last login date (yyyy-mm-dd)
+semester end date (yyyy-mm-dd)
+```
+
+- **Simulate a new week:** exit the program, change line 6 to a date in an earlier week, then log in again. The weekly budget is recalculated.
+- **Simulate the semester ending:** change line 7 to a past date, then log in. You'll be asked for a new balance and end date.
+
+
+## Roadmap
+### MVP
+- [x] Create User class and implement file saving and reading with error handling
+- [x] Write code for user login and registration
+- [x] Implement date arithmetic and weekly budget calculations
+- [x] Implement expense deduction and update the balance
+- [x] Build dashboard that shows account balance and weekly budget
+- [x] Menu loop to log expenses
+- [x] New semester setup when semester ends
+### (Schedule features)
+- [x] Make graphical front end in java using Java Swing 
+- [ ] Allow users to set certain weeks where they want to allocate more or less dining dollars
+- [ ] User preference setting to show warning when more than a certain amount of the weekly budget has been spent too early in the week
+- [ ] Undo or edit logged expenses
+- [ ] Show spending history
+
+## Demo
 
 ## Author
 
 Kayla Wijaya, https://github.com/kaylawjy 
+ demo aside is this good?
