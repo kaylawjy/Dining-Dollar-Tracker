@@ -126,6 +126,7 @@ semester end date (yyyy-mm-dd)
 ```
 
 - **Simulate a new week:** exit the program, change line 6 to a date in an earlier week, then log in again. The weekly budget is recalculated.
+  - To also simulate one fewer week left, also move line 7 one week earlier. This splits the balance over one fewer week.
 - **Simulate the semester ending:** change line 7 to a past date, then log in. You'll be asked for a new balance and end date.
 
 
@@ -146,8 +147,8 @@ semester end date (yyyy-mm-dd)
 - [ ] Show spending history
 
 ## Demo
+[Video walkthrough](https://youtu.be/bAtHvujoHiw)
 
 ## Author
 
 Kayla Wijaya, https://github.com/kaylawjy 
- demo aside is this good?
