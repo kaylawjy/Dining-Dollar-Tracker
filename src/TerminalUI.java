@@ -94,6 +94,7 @@ public class TerminalUI {
             }
             System.out.println("Welcome back " + username + "!");
             // enter new balance and semester end date if semester is over
+            // so that the user can keep using their account
             if (LocalDate.now().isAfter(user.getSemEndDate())) {
                 System.out.println("Semester Over! Set up next semester.");
                 double newBalance = askForBalance();
